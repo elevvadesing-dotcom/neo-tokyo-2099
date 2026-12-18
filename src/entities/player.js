@@ -288,11 +288,31 @@ export class PlayerController {
       const v = this.currentVehicle;
       this.position.copy(v.position);
       this.yaw = v.yaw;
-      this.rig.root.visible = false; // Seated inside detailed sculpted sports car cockpit
+      if (v.spec.showDriver && this.camMode !== 3) {
+        this.rig.root.visible = true;
+        this.rig.setSeatedMode(v.spec.seatMode || 'car');
+        const off = v.spec.seatOffset || [0.35, -0.15, -0.15];
+        const sinY = Math.sin(v.yaw);
+        const cosY = Math.cos(v.yaw);
+        this.rig.root.position.set(
+          v.position.x + cosY * off[0] + sinY * off[2],
+          v.position.y + off[1],
+          v.position.z - sinY * off[0] + cosY * off[2]
+        );
+        this.rig.root.rotation.set(v.pitchTilt * 0.6, v.yaw, v.rollTilt);
+        this.rig.animate(dt, 'idle', 0, 0, false, v.steerAngle);
+      } else {
+        this.rig.setSeatedMode(null);
+        this.rig.root.visible = false;
+      }
       this._updateCamera(dt, camera, true, v);
       return;
     }
 
+    if (this.rig.seatedMode) {
+      this.rig.setSeatedMode(null);
+      this.rig.root.rotation.set(0, this.yaw, 0);
+    }
     this.rig.root.visible = this.camMode !== 3;
 
     let moveF = 0, moveR = 0;

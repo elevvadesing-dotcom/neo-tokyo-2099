@@ -186,10 +186,10 @@ export class UIManager {
       this.openGeneric('CRÉDITOS & LICENÇAS DE ASSETS 3D REAIS', `
         <div class="item-card">
           <h4>NEO TOKYO 2099 — Reconstrução Visual PBR</h4>
-          <p>• Arquitetura 3D: Littlest Tokyo (Glen Fox, CC-BY 4.0) & VirtualCity (Khronos glTF-Sample-Assets, CC-BY 4.0)<br>
+          <p>• Arquitetura 3D: 14 Arranha-céus, lojas japonesas, garagem, hospital, TV Tower e Torii (Mint.gg CC0 1.0) + Galeria Littlest Tokyo (Glen Fox, CC-BY 4.0)<br>
           • Personagens Rigados Mixamo: Soldier.glb, Michelle.glb, Xbot.glb (Three.js / Mixamo)<br>
-          • Veículos 3D Esculpidos: Ferrari 458 (Three.js) & CarConcept PBR (Khronos, CC-BY 4.0)<br>
-          • HDRI IBL, Texturas PBR 1K & Mobiliário Photoscanned: Poly Haven (CC0 1.0)<br>
+          • Veículos 3D Esculpidos (10 modelos): Ferrari 458, CarConcept PBR, Cyberpunk Sports Car, Akira Cyber-Bike, Drift Sedan, Viatura Japonesa, Táxi, Ônibus, Van e Aero-Spinner (Mint.gg CC0 1.0 / Three.js / Khronos)<br>
+          • Cerejeiras Sakura, Drones Quadricópteros, HDRI IBL, Texturas PBR 1K & Mobiliário Photoscanned: Poly Haven & Mint.gg (CC0 1.0)<br>
           • Trem Elevado & Dirigível: Polygonal Mind (CC0 1.0)<br>
           • Lista completa em ASSETS_LICENSES.md</p>
         </div>

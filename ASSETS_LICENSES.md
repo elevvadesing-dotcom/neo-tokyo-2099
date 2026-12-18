@@ -1,41 +1,60 @@
-# NEO TOKYO 2099 — Licenças e Créditos dos Assets 3D
+# NEO TOKYO 2099 — Licenças de Assets 3D Reais, Texturas PBR e HDRI
 
-| Asset Local | Fonte | Licença |
-|---|---|---|
-| `models/Soldier.glb` | https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Soldier.glb | Three.js / Mixamo (MIT / Mixamo Sample) |
-| `models/Michelle.glb` | https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Michelle.glb | Three.js / Mixamo (MIT / Mixamo Sample) |
-| `models/Xbot.glb` | https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Xbot.glb | Three.js / Mixamo (MIT / Mixamo Sample) |
-| `models/ferrari.glb` | https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari.glb | Three.js Examples (MIT / Open Sample) |
-| `models/CarConcept.glb` | https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb | Khronos glTF-Sample-Assets (CC-BY 4.0) |
-| `models/Train_01_Art.glb` | https://raw.githubusercontent.com/ToxSam/cc0-models-Polygonal-Mind/main/projects/transit/Train_01_Art.glb | Polygonal Mind (CC0 1.0) |
-| `models/Aero_Airship_01.glb` | https://raw.githubusercontent.com/ToxSam/cc0-models-Polygonal-Mind/main/projects/aero-system/Aero_Airship_01.glb | Polygonal Mind (CC0 1.0) |
-| `models/LittlestTokyo.glb` | https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/LittlestTokyo.glb | Glen Fox / Three.js (CC-BY 4.0) |
-| `models/VirtualCity.glb` | https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/VirtualCity/glTF-Binary/VirtualCity.glb | Khronos glTF-Sample-Assets (CC-BY 4.0) |
-| `models/CommercialRefrigerator.glb` | https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CommercialRefrigerator/glTF-Binary/CommercialRefrigerator.glb | Khronos glTF-Sample-Assets (CC-BY 4.0) |
-| `models/DamagedHelmet.glb` | https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb | Khronos glTF-Sample-Assets (CC-BY-NC / Sample) |
-| `models/Lantern.glb` | https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Lantern/glTF-Binary/Lantern.glb | Khronos glTF-Sample-Assets (CC0 / Public Domain) |
-| `hdri/shanghai_bund_1k.hdr` | https://polyhaven.com/a/shanghai_bund | Poly Haven (CC0 1.0) |
-| `hdri/modern_evening_street_1k.hdr` | https://polyhaven.com/a/modern_evening_street | Poly Haven (CC0 1.0) |
-| `textures/asphalt_02/` | https://polyhaven.com/a/asphalt_02 | Poly Haven (CC0 1.0) |
-| `textures/concrete_pavers_02/` | https://polyhaven.com/a/concrete_pavers_02 | Poly Haven (CC0 1.0) |
-| `textures/concrete_wall_005/` | https://polyhaven.com/a/concrete_wall_005 | Poly Haven (CC0 1.0) |
-| `textures/metal_plate_02/` | https://polyhaven.com/a/metal_plate_02 | Poly Haven (CC0 1.0) |
-| `textures/corrugated_iron_02/` | https://polyhaven.com/a/corrugated_iron_02 | Poly Haven (CC0 1.0) |
-| `models/ph/street_lamp_01/` | https://polyhaven.com/a/street_lamp_01 | Poly Haven (CC0 1.0) |
-| `models/ph/street_lamp_02/` | https://polyhaven.com/a/street_lamp_02 | Poly Haven (CC0 1.0) |
-| `models/ph/modular_electricity_poles/` | https://polyhaven.com/a/modular_electricity_poles | Poly Haven (CC0 1.0) |
-| `models/ph/utility_box_01/` | https://polyhaven.com/a/utility_box_01 | Poly Haven (CC0 1.0) |
-| `models/ph/water_manhole_cover/` | https://polyhaven.com/a/water_manhole_cover | Poly Haven (CC0 1.0) |
-| `models/ph/modular_street_seating/` | https://polyhaven.com/a/modular_street_seating | Poly Haven (CC0 1.0) |
-| `models/ph/metal_trash_can/` | https://polyhaven.com/a/metal_trash_can | Poly Haven (CC0 1.0) |
-| `models/ph/trashbag/` | https://polyhaven.com/a/trashbag | Poly Haven (CC0 1.0) |
-| `models/ph/fire_hydrant/` | https://polyhaven.com/a/fire_hydrant | Poly Haven (CC0 1.0) |
-| `models/ph/concrete_road_barrier/` | https://polyhaven.com/a/concrete_road_barrier | Poly Haven (CC0 1.0) |
-| `models/ph/security_camera_01/` | https://polyhaven.com/a/security_camera_01 | Poly Haven (CC0 1.0) |
-| `models/ph/modular_industrial_pipes_01/` | https://polyhaven.com/a/modular_industrial_pipes_01 | Poly Haven (CC0 1.0) |
-| `models/ph/jacaranda_tree/` | https://polyhaven.com/a/jacaranda_tree | Poly Haven (CC0 1.0) |
-| `models/ph/planter_box_01/` | https://polyhaven.com/a/planter_box_01 | Poly Haven (CC0 1.0) |
-| `models/ph/service_pistol/` | https://polyhaven.com/a/service_pistol | Poly Haven (CC0 1.0) |
-| `models/ph/katana_stand_01/` | https://polyhaven.com/a/katana_stand_01 | Poly Haven (CC0 1.0) |
-| `models/ph/plastic_crate_01/` | https://polyhaven.com/a/plastic_crate_01 | Poly Haven (CC0 1.0) |
-| `models/ph/mounted_fluorescent_lights/` | https://polyhaven.com/a/mounted_fluorescent_lights | Poly Haven (CC0 1.0) |
+Todos os modelos 3D, texturas PBR 1K e mapas HDRI utilizados nesta versão de **NEO TOKYO 2099** são assets reais com licenças abertas verificadas e empacotados 100% localmente para execução offline.
+
+---
+
+## 1. Arquitetura Urbana Japonesa, Veículos, Cerejeiras & Drones (CC0 1.0 Public Domain)
+Fonte: **Mint.gg Free 3D Models Library** (`https://mint.gg/free-3d-models`) — Licença: **CC0 1.0 Universal (Domínio Público)**
+
+### Arquitetura & Marcos
+- `cyberpunk_building.glb` — Cyberpunk City Building
+- `cyberpunk_block.glb` — Cyberpunk City Block
+- `japanese_building.glb` — Japanese City Building
+- `japanese_apartment.glb` — Japanese Apartment Building
+- `japanese_ramen_shop.glb` — Japanese Ramen Shop
+- `japanese_konbini.glb` — Japanese Convenience Store
+- `hk_tower.glb` — Hong Kong Apartment Tower
+- `futuristic_skyscraper.glb` — Futuristic Skyscraper
+- `glass_skyscraper.glb` — Glass Skyscraper Tower
+- `office_skyscraper.glb` — Modern Office Skyscraper
+- `auto_garage.glb` — Auto Repair Garage (Cyber-Garage)
+- `hospital_building.glb` — Hospital Building (Hospital Neo-Tokyo)
+- `tokyo_tv_tower.glb` — Television Tower (Neo Tokyo TV Tower)
+- `torii_gate.glb` — Red Japanese Torii Gate
+
+### Veículos 3D Esculpidos
+- `cyberpunk_sports_car.glb` — Cyberpunk Sports Car (Shibuya Cyber-GT)
+- `cyberpunk_motorcycle.glb` — Cyberpunk Motorcycle (Akira Cyber-Bike)
+- `drift_sedan.glb` — Drift Sedan (Kuroda Drift-R)
+- `police_car.glb` — Black and White Police Car (NPD Interceptor)
+- `tokyo_taxi.glb` — Black City Taxi (Neo-Cab Shibuya)
+- `flying_car.glb` — Futuristic Flying Car (Aero-Spinner 2099)
+- `city_bus.glb` — City Transit Bus
+- `delivery_van.glb` — Electric Delivery Van
+
+### Vegetação & Drones
+- `sakura_tree.glb` — Pink Cherry Blossom Tree (Cerejeira Sakura)
+- `quadcopter_drone.glb` — Quadcopter Drone (Drone Tático NPD)
+
+---
+
+## 2. Arquitetura Hero & Veículos PBR Adicionais (CC-BY 4.0 / MIT)
+- **Littlest Tokyo** (`LittlestTokyo.glb`) — Autor: **Glen Fox** (Sketchfab / Three.js Examples), Licença: **CC-BY 4.0**.
+- **Ferrari 458 Italia** (`ferrari.glb`) — Three.js Examples (MIT).
+- **Train_01_Art** (`Train_01_Art.glb`) & **Aero_Airship_01** (`Aero_Airship_01.glb`) — **Polygonal Mind**, Licença: **CC0 1.0**.
+
+---
+
+## 3. Personagens Humanos 3D Rigados (Mixamo / Three.js)
+- `Soldier.glb` (Ren Kurosaki / Agentes Urbanos) — Three.js / Mixamo.
+- `Michelle.glb` (Yuki Tanaka / Cidadãs) — Three.js / Mixamo.
+- `Xbot.glb` (Androides / Unidades Táticas ECHO & NPD) — Three.js / Mixamo.
+
+---
+
+## 4. HDRI IBL, Texturas PBR 1K e Mobiliário Urbano Photoscanned (CC0 1.0 Public Domain)
+Fonte: **Poly Haven** (`https://polyhaven.com`) — Licença: **CC0 1.0 Universal**
+- HDRIs: `shanghai_bund_1k.hdr`, `modern_evening_street_1k.hdr`
+- Texturas PBR 1K (Diffuse, Normal GL, ARM): `asphalt_02`, `concrete_pavers_02`, `concrete_wall_005`, `metal_plate_02`
+- Modelos Photoscanned: `street_lamp_02`, `utility_box_01`, `water_manhole_cover`, `modular_street_seating`, `metal_trash_can`, `planter_box_01`, `service_pistol`, `katana_stand_01`, `mounted_fluorescent_lights`.

@@ -1,21 +1,24 @@
-// Left-Hand-Drive Japanese Traffic AI (Sculpted GLB Vehicles) & Realistic Rigged 3D NPCs (Michelle, Soldier, Xbot)
+// Left-Hand-Drive Japanese Traffic AI (10 Sculpted GLB Vehicles) & Realistic Visible Rigged 3D NPCs
 import * as THREE from 'three';
-import { BLOCK_SIZE, HALF_ROAD, WORLD_MIN, WORLD_MAX } from '../world/districts.js';
+import { BLOCK_SIZE, WORLD_MIN, WORLD_MAX } from '../world/districts.js';
 import { RealisticVehicle } from '../entities/realisticVehicles.js';
 import { RealisticHumanoidRig } from '../entities/realisticCharacters.js';
 import { clamp, lerpAngle, dist2D } from '../utils/prng.js';
 
 const NPC_PROFILES = [
-  { role: 'Cidadã', modelKey: 'yuki', tint: '#e2e8f0', accent: '#ff2a85', dialog: ['Shibuya Nexus sob a chuva neon está surreal hoje.', 'Você viu o novo Valkyrie Concept estacionado na avenida?', 'Tome cuidado nos becos a oeste de Kabuki.'] },
-  { role: 'Executiva', modelKey: 'yuki', tint: '#334155', accent: '#00e5ff', dialog: ['A Corporação ECHO aumentou a segurança na Torre Skyline.', 'Estou correndo para pegar o monotrilho elevado!', 'Se precisar de equipamento, a Akiba Cyber-Arms fica aqui perto.'] },
-  { role: 'Turista', modelKey: 'yuki', tint: '#f472b6', accent: '#fde047', dialog: ['A arquitetura de Littlest Tokyo aqui em Shibuya é incrível!', 'Adoro o reflexo dos letreiros japoneses no asfalto molhado!', 'Primeira vez em Neo Tokyo 2099!'] },
-  { role: 'Agente Urbano', modelKey: 'ren', tint: '#1e293b', accent: '#38bdf8', dialog: ['Mantenha a ordem no cruzamento de Shibuya.', 'Dirija sempre pelo lado esquerdo das avenidas.', 'Os drones de patrulha estão monitorando o perímetro.'] },
-  { role: 'Mecânico', modelKey: 'ren', tint: '#475569', accent: '#f59e0b', dialog: ['Passa na Cyber-Garage que eu deixo seu Kuroda GT-99 voando!', 'Pintura metálica e neon novo na hora.', 'Esses motores híbridos 2099 roncam lindo.'] },
-  { role: 'Androide Civil', modelKey: 'android', tint: '#94a3b8', accent: '#00f5d4', dialog: ['Unidade A-09 operacional. Clima e trânsito analisados.', 'Bem-vindo ao setor comercial Shibuya Nexus.', 'Detectando assinatura neural ECHO no seu implante.'] },
-  { role: 'Segurança Cyber', modelKey: 'android', tint: '#1e293b', accent: '#6366f1', dialog: ['Área monitorada 24 horas por câmeras e drones.', 'Respeite os semáforos do cruzamento principal.', 'Protocolo de segurança nível verde.'] },
+  { role: 'Cidadã', modelKey: 'yuki', tint: '#f1f5f9', accent: '#ff2a85', dialog: ['Shibuya Nexus sob a chuva neon está incrível hoje.', 'Você viu a Akira Cyber-Bike estacionada perto do cruzamento?', 'Tome cuidado nos becos a oeste de Kabuki.'] },
+  { role: 'Executiva', modelKey: 'yuki', tint: '#475569', accent: '#00e5ff', dialog: ['A Corporação ECHO reforçou a torre de vidro lá no setor sul.', 'Estou correndo para pegar o monotrilho elevado!', 'Se precisar de armas, a Akiba Cyber-Arms fica na esquina sudeste.'] },
+  { role: 'Turista', modelKey: 'yuki', tint: '#f472b6', accent: '#fde047', dialog: ['As cerejeiras iluminadas no meio dos arranha-céus são lindas!', 'Adoro o cheiro de ramen vindo da Kurosaki Ramen 24H!', 'Primeira vez em Neo Tokyo 2099!'] },
+  { role: 'Agente Urbano', modelKey: 'ren', tint: '#1e293b', accent: '#38bdf8', dialog: ['Mantenha a ordem no cruzamento de Shibuya.', 'Dirija sempre pelo lado esquerdo das avenidas.', 'Os drones quadricópteros estão monitorando o perímetro.'] },
+  { role: 'Mecânico', modelKey: 'ren', tint: '#475569', accent: '#f59e0b', dialog: ['Passa na Cyber-Garage que eu deixo seu carro ou moto voando!', 'Experimente o Aero-Spinner 2099 — aperte Espaço para decolar!', 'Pintura metálica e neon novo na hora.'] },
+  { role: 'Androide Civil', modelKey: 'android', tint: '#cbd5e1', accent: '#00f5d4', dialog: ['Unidade A-09 operacional. Trânsito e clima analisados.', 'Bem-vindo ao setor comercial Shibuya Nexus.', 'Detectando assinatura neural ECHO no seu implante.'] },
+  { role: 'Segurança Cyber', modelKey: 'android', tint: '#1e293b', accent: '#6366f1', dialog: ['Área monitorada 24 horas por drones.', 'Respeite os semáforos do cruzamento principal.', 'Protocolo de segurança nível verde.'] },
 ];
 
-const NPC_NAMES = ['Sakura', 'Haruto', 'Aoi', 'Kenji', 'Hina', 'Takumi', 'Mika', 'Sora', 'Rina', 'Kaito', 'A-09', 'RX-4', 'Mei', 'Ryota'];
+const NPC_NAMES = [
+  'Sakura', 'Haruto', 'Aoi', 'Kenji', 'Hina', 'Takumi', 'Mika', 'Sora',
+  'Rina', 'Kaito', 'A-09', 'RX-4', 'Mei', 'Ryota', 'Yumi', 'Daiki', 'Nana', 'Renji',
+];
 
 export class TrafficAndNpcManager {
   constructor(scene, physics, assets, sound) {
@@ -36,12 +39,15 @@ export class TrafficAndNpcManager {
   setDensity() {}
 
   _spawnShowcaseVehicles() {
-    // Showcase real sculpted GLB vehicles parked cleanly on Shibuya Nexus avenues right near Ren!
+    // Diverse real sculpted GLB vehicles parked cleanly along curb lanes near Shibuya Scramble!
     const starters = [
-      { id: 'kuroda_gt', x: -5.2, z: 19.5, yaw: Math.PI },        // Glossy Crimson Ferrari right ahead on Shibuya Avenue!
-      { id: 'valkyrie_concept', x: 5.2, z: -18.5, yaw: 0 },       // Futuristic CarConcept across Shibuya Scramble!
-      { id: 'shinjuku_stealth', x: -16.5, z: -22.5, yaw: Math.PI / 2 }, // Parked outside Cyber-Garage!
-      { id: 'npd_police', x: 5.2, z: 34.0, yaw: Math.PI },        // NPD Patrol Interceptor
+      { id: 'kuroda_gt', x: -6.2, z: 18.0, yaw: Math.PI },            // Glossy Ferrari 458 convertible right ahead of Ren!
+      { id: 'akira_moto', x: -6.4, z: 11.8, yaw: Math.PI * 0.85 },    // Cyberpunk Motorcycle right on the corner!
+      { id: 'cyber_gt', x: 6.2, z: -18.5, yaw: 0 },                   // Futuristic Cyberpunk Sports Car!
+      { id: 'valkyrie_concept', x: 18.5, z: 6.2, yaw: -Math.PI / 2 }, // Valkyrie Hyperion on East Avenue!
+      { id: 'drift_sedan', x: -19.5, z: -6.2, yaw: Math.PI / 2 },     // JDM Drift Sedan outside Cyber-Garage!
+      { id: 'aero_spinner', x: 6.2, z: 42.0, yaw: Math.PI },          // Real Flying Car (Space to ascend!)
+      { id: 'npd_police', x: -6.2, z: -42.0, yaw: 0 },                // Authentic Black & White Japanese Police Car!
     ];
     for (const s of starters) {
       const v = new RealisticVehicle(this.scene, this.physics, this.assets, s.id, s.x, s.z, s.yaw, { isParked: true });
@@ -56,15 +62,18 @@ export class TrafficAndNpcManager {
   }
 
   _spawnTraffic() {
-    const types = ['neo_taxi', 'kuroda_gt', 'shinjuku_stealth', 'npd_police'];
     const configs = [
-      { axis: 'z', dir: 1, road: 0, pos: -48 },
-      { axis: 'z', dir: -1, road: 0, pos: 48 },
-      { axis: 'x', dir: 1, road: 0, pos: -52 },
-      { axis: 'x', dir: -1, road: 0, pos: 52 },
+      { type: 'neo_taxi', axis: 'z', dir: 1, road: 0, pos: -52 },
+      { type: 'cyber_gt', axis: 'z', dir: -1, road: 0, pos: 52 },
+      { type: 'drift_sedan', axis: 'x', dir: 1, road: 0, pos: -54 },
+      { type: 'delivery_van', axis: 'x', dir: -1, road: 0, pos: 54 },
+      { type: 'city_bus', axis: 'z', dir: 1, road: 1, pos: -40 },
+      { type: 'neo_taxi', axis: 'z', dir: -1, road: -1, pos: 40 },
+      { type: 'npd_police', axis: 'x', dir: 1, road: -1, pos: -36 },
+      { type: 'cyber_gt', axis: 'x', dir: -1, road: 1, pos: 36 },
     ];
-    configs.forEach((cfg, i) => {
-      const laneOff = 3.8; // Japanese Left-Hand Drive!
+    configs.forEach((cfg) => {
+      const laneOff = 3.6; // Japanese Left-Hand Drive!
       let x, z, yaw;
       if (cfg.axis === 'z') {
         x = cfg.road * BLOCK_SIZE + (cfg.dir > 0 ? laneOff : -laneOff);
@@ -75,7 +84,7 @@ export class TrafficAndNpcManager {
         z = cfg.road * BLOCK_SIZE + (cfg.dir > 0 ? -laneOff : laneOff);
         yaw = cfg.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
       }
-      const v = new RealisticVehicle(this.scene, this.physics, this.assets, types[i % types.length], x, z, yaw, {
+      const v = new RealisticVehicle(this.scene, this.physics, this.assets, cfg.type, x, z, yaw, {
         isTraffic: true,
         aiAxis: cfg.axis,
         aiDir: cfg.dir,
@@ -86,46 +95,53 @@ export class TrafficAndNpcManager {
   }
 
   _spawnNpcs() {
-    // 1. Story Companion YUKI TANAKA (Real Rigged Michelle.glb!) standing at Shibuya Nexus Plaza entrance!
+    // 1. Story Companion YUKI TANAKA (Fixed Upright Michelle.glb!) waiting at Shibuya Scramble NE Corner!
     const yukiRig = new RealisticHumanoidRig(this.assets, {
       modelKey: 'yuki',
       outfitTint: '#f472b6',
       accentColor: '#00e5ff',
-      bodyBuild: 0.98,
+      bodyBuild: 1.0,
     });
-    yukiRig.root.position.set(13.5, 0.22, -13.5);
+    yukiRig.root.position.set(12.2, 0.22, -12.2);
     this.scene.add(yukiRig.root);
     this.yuki = {
       id: 'npc_yuki',
       name: 'Yuki Tanaka',
       role: 'Aliada Hacker',
       rig: yukiRig,
-      position: new THREE.Vector3(13.5, 0.22, -13.5),
+      position: new THREE.Vector3(12.2, 0.22, -12.2),
       yaw: -Math.PI * 0.75,
       alive: true,
       isStoryNpc: true,
       dialog: [
-        'Ren! Que alívio te encontrar aqui na Galeria Littlest Tokyo. O sinal da ECHO no seu implante disparou!',
-        'Dica: use F para dirigir o Kuroda GT-99 ou o Valkyrie Concept estacionados na avenida, P para o Celular e M para o GPS.',
+        'Ren! Que alívio te encontrar aqui no cruzamento de Shibuya Nexus. O sinal da ECHO no seu implante disparou!',
+        'Dica: use F para dirigir o Kuroda GT-99, a Akira Cyber-Bike ou o Aero-Spinner voador! P abre o Celular e M abre o GPS.',
         'Vamos derrubar a Corporação ECHO juntos — siga o marcador dourado no seu minimapa!',
       ],
     };
     this.npcs.push(this.yuki);
 
-    // 2. Diverse Realistic 3D Citizens walking Shibuya Nexus Sidewalks
+    // 2. 18 Visible Realistic 3D Citizens walking cleanly along unobstructed outer sidewalk lanes (x/z = ±11.2m)!
     const walkPaths = [
-      { x: -11.5, z: 24, axis: 'z', dir: 1 },
-      { x: 11.5, z: -24, axis: 'z', dir: -1 },
-      { x: 11.5, z: 22, axis: 'z', dir: 1 },
-      { x: -11.5, z: -24, axis: 'z', dir: -1 },
-      { x: 24, z: 11.5, axis: 'x', dir: 1 },
-      { x: -24, z: -11.5, axis: 'x', dir: -1 },
-      { x: 24, z: -11.5, axis: 'x', dir: -1 },
-      { x: -24, z: 11.5, axis: 'x', dir: 1 },
-      { x: -12.2, z: -48, axis: 'z', dir: 1 },
-      { x: 12.2, z: 48, axis: 'z', dir: -1 },
-      { x: 44, z: -12.0, axis: 'x', dir: -1 },
-      { x: -44, z: 12.0, axis: 'x', dir: 1 },
+      { x: -11.2, z: 22, axis: 'z', dir: 1, min: 12, max: 52 },
+      { x: -11.2, z: 38, axis: 'z', dir: -1, min: 12, max: 52 },
+      { x: 11.2, z: -22, axis: 'z', dir: -1, min: -52, max: -12 },
+      { x: 11.2, z: -38, axis: 'z', dir: 1, min: -52, max: -12 },
+      { x: 11.2, z: 24, axis: 'z', dir: 1, min: 12, max: 52 },
+      { x: 11.2, z: 42, axis: 'z', dir: -1, min: 12, max: 52 },
+      { x: -11.2, z: -24, axis: 'z', dir: -1, min: -52, max: -12 },
+      { x: -11.2, z: -42, axis: 'z', dir: 1, min: -52, max: -12 },
+      { x: 22, z: 11.2, axis: 'x', dir: 1, min: 12, max: 52 },
+      { x: 38, z: 11.2, axis: 'x', dir: -1, min: 12, max: 52 },
+      { x: -22, z: -11.2, axis: 'x', dir: -1, min: -52, max: -12 },
+      { x: -38, z: -11.2, axis: 'x', dir: 1, min: -52, max: -12 },
+      { x: 24, z: -11.2, axis: 'x', dir: 1, min: 12, max: 52 },
+      { x: -24, z: 11.2, axis: 'x', dir: -1, min: -52, max: -12 },
+      // Crosswalk pedestrians crossing Shibuya Scramble!
+      { x: -10.8, z: -4, axis: 'z', dir: 1, min: -16, max: 16 },
+      { x: 10.8, z: 5, axis: 'z', dir: -1, min: -16, max: 16 },
+      { x: -5, z: -10.8, axis: 'x', dir: 1, min: -16, max: 16 },
+      { x: 6, z: 10.8, axis: 'x', dir: -1, min: -16, max: 16 },
     ];
 
     walkPaths.forEach((wp, i) => {
@@ -134,7 +150,7 @@ export class TrafficAndNpcManager {
         modelKey: prof.modelKey,
         outfitTint: prof.tint,
         accentColor: prof.accent,
-        bodyBuild: 0.94 + (i % 3) * 0.05,
+        bodyBuild: 0.96 + (i % 3) * 0.04,
       });
       rig.root.position.set(wp.x, 0.22, wp.z);
       this.scene.add(rig.root);
@@ -149,9 +165,11 @@ export class TrafficAndNpcManager {
         yaw: wp.axis === 'z' ? (wp.dir > 0 ? 0 : Math.PI) : wp.dir > 0 ? Math.PI / 2 : -Math.PI / 2,
         walkAxis: wp.axis,
         walkDir: wp.dir,
+        minBound: wp.min,
+        maxBound: wp.max,
         speed: 1.45 + (i % 3) * 0.22,
         alive: true,
-        talkTimer: (i % 4) * 1.5,
+        talkTimer: (i % 5 === 0) ? 2.5 : -6.0,
         fleeTimer: 0,
       });
     });
@@ -205,7 +223,6 @@ export class TrafficAndNpcManager {
         continue;
       }
 
-      // Loop traffic cleanly inside the Shibuya Nexus 3x3 avenue grid
       if (v.position.x > 135) v.position.x = -135;
       if (v.position.x < -135) v.position.x = 135;
       if (v.position.z > 135) v.position.z = -135;
@@ -242,7 +259,7 @@ export class TrafficAndNpcManager {
         if (!shouldStop) {
           for (const other of this.vehicles) {
             if (other === v) continue;
-            if (dist2D(cx, cz, other.position.x, other.position.z) < 5.5) { shouldStop = true; break; }
+            if (dist2D(cx, cz, other.position.x, other.position.z) < 6.0) { shouldStop = true; break; }
           }
         }
       }
@@ -258,12 +275,12 @@ export class TrafficAndNpcManager {
       v.updateAI(dt, night);
     }
 
-    // 2. Update Real Rigged Humanoid NPCs with Mixamo Skeletal Animations
+    // 2. Update Real Visible Rigged Humanoid NPCs
     for (const npc of this.npcs) {
       if (!npc.alive) continue;
 
       if (npc.isStoryNpc) {
-        if (dist2D(npc.position.x, npc.position.z, px, pz) < 12) {
+        if (dist2D(npc.position.x, npc.position.z, px, pz) < 14) {
           npc.yaw = lerpAngle(npc.yaw, Math.atan2(px - npc.position.x, pz - npc.position.z), dt * 5);
         }
         npc.rig.root.position.copy(npc.position);
@@ -273,37 +290,41 @@ export class TrafficAndNpcManager {
       }
 
       const dPlayer = dist2D(npc.position.x, npc.position.z, px, pz);
+      npc.rig.root.visible = dPlayer < 68;
       if (npc.fleeTimer > 0) {
         npc.fleeTimer -= dt;
-        npc.position.x = clamp(npc.position.x + Math.sin(npc.yaw) * 5.2 * dt, WORLD_MIN + 10, WORLD_MAX - 10);
-        npc.position.z = clamp(npc.position.z + Math.cos(npc.yaw) * 5.2 * dt, WORLD_MIN + 10, WORLD_MAX - 10);
+        npc.position.x = clamp(npc.position.x + Math.sin(npc.yaw) * 5.0 * dt, WORLD_MIN + 14, WORLD_MAX - 14);
+        npc.position.z = clamp(npc.position.z + Math.cos(npc.yaw) * 5.0 * dt, WORLD_MIN + 14, WORLD_MAX - 14);
         npc.rig.root.position.copy(npc.position);
         npc.rig.root.rotation.y = npc.yaw;
-        npc.rig.animate(dt, 'run', 1.0);
+        if (npc.rig.root.visible) npc.rig.animate(dt, 'run', 1.0);
         continue;
       }
 
       npc.talkTimer -= dt;
-      if (npc.talkTimer < -10) npc.talkTimer = 2.5 + Math.random() * 2.5;
+      if (npc.talkTimer < -12) npc.talkTimer = 2.0 + Math.random() * 2.5;
+
+      // Ground height smoothly matches road (0.0) vs sidewalk (0.22)
+      const onRoad = Math.abs(npc.position.x) < 9.1 || Math.abs(npc.position.z) < 9.1;
+      npc.position.y = onRoad ? 0.02 : 0.22;
 
       if (npc.talkTimer > 0) {
         npc.rig.root.position.copy(npc.position);
         npc.rig.root.rotation.y = npc.yaw;
-        if (dPlayer < 95) npc.rig.animate(dt, 'idle', 0);
+        if (npc.rig.root.visible) npc.rig.animate(dt, 'idle', 0);
       } else {
         if (npc.walkAxis === 'z') {
           npc.position.z += npc.walkDir * npc.speed * dt;
-          if (npc.position.z > 52 || npc.position.z < -52) npc.walkDir *= -1;
+          if (npc.position.z > npc.maxBound || npc.position.z < npc.minBound) npc.walkDir *= -1;
           npc.yaw = npc.walkDir > 0 ? 0 : Math.PI;
         } else {
           npc.position.x += npc.walkDir * npc.speed * dt;
-          if (npc.position.x > 52 || npc.position.x < -52) npc.walkDir *= -1;
+          if (npc.position.x > npc.maxBound || npc.position.x < npc.minBound) npc.walkDir *= -1;
           npc.yaw = npc.walkDir > 0 ? Math.PI / 2 : -Math.PI / 2;
         }
         npc.rig.root.position.copy(npc.position);
         npc.rig.root.rotation.y = npc.yaw;
-        // Distance LOD animation update
-        if (dPlayer < 85) npc.rig.animate(dt, 'walk', 0.45);
+        if (npc.rig.root.visible) npc.rig.animate(dt, 'walk', 0.45);
       }
     }
   }

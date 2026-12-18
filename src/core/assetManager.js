@@ -1,4 +1,4 @@
-// Real 3D Asset, HDRI IBL & PBR Texture Manager for NEO TOKYO 2099
+// Real 3D Asset, HDRI IBL, Instancing & PBR Texture Manager for NEO TOKYO 2099
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -20,10 +20,11 @@ export class AssetManager {
     this.rgbeLoader = new RGBELoader();
     this.texLoader = new THREE.TextureLoader();
 
-    this.models = new Map();     // key -> { scene, animations, size }
-    this.hdris = new Map();      // key -> envMap Texture (PMREM)
+    this.models = new Map();     // key -> { scene, rawScene, animations, size }
+    this.hdris = new Map();      // key -> { envMap, equirect }
     this.pbrSets = new Map();    // key -> { map, normalMap, armMap }
     this.neonBillboards = [];
+    this.verticalSigns = [];
   }
 
   async loadAll(onProgress = () => {}) {
@@ -37,65 +38,65 @@ export class AssetManager {
       { type: 'pbr', key: 'sidewalk', base: './assets/textures/concrete_pavers_02', repeat: [4, 4], label: 'Texturas PBR Calçada Japonesa' },
       { type: 'pbr', key: 'concrete', base: './assets/textures/concrete_wall_005', repeat: [2, 2], label: 'Texturas PBR Concreto Arquitetônico' },
       { type: 'pbr', key: 'metal', base: './assets/textures/metal_plate_02', repeat: [2, 2], label: 'Texturas PBR Metal Escovado' },
-      { type: 'pbr', key: 'corrugated', base: './assets/textures/corrugated_iron_02', repeat: [2, 2], label: 'Texturas PBR Becos Industriais' },
 
       // 3. Rigged Mixamo Humanoid Characters
-      { type: 'glb', key: 'ren', url: './assets/models/Soldier.glb', targetHeight: 1.78, label: 'Personagem 3D Rigado: Ren Kurosaki' },
-      { type: 'glb', key: 'yuki', url: './assets/models/Michelle.glb', targetHeight: 1.70, label: 'Personagem 3D Rigado: Yuki & Cidadãos' },
-      { type: 'glb', key: 'android', url: './assets/models/Xbot.glb', targetHeight: 1.82, label: 'Personagem 3D Rigado: Androides & Polícia' },
+      { type: 'glb', key: 'ren', url: './assets/models/Soldier.glb', targetHeight: 1.80, isCharacter: true, label: 'Personagem 3D Rigado: Ren Kurosaki' },
+      { type: 'glb', key: 'yuki', url: './assets/models/Michelle.glb', targetHeight: 1.72, isCharacter: true, label: 'Personagem 3D Rigado: Yuki & Cidadãos' },
+      { type: 'glb', key: 'android', url: './assets/models/Xbot.glb', targetHeight: 1.84, isCharacter: true, label: 'Personagem 3D Rigado: Androides & Polícia' },
 
-      // 4. Sculpted Real 3D Vehicles
-      { type: 'glb', key: 'car_sport', url: './assets/models/ferrari.glb', targetLength: 4.55, label: 'Veículo 3D Esculpido: Kuroda GT-99' },
-      { type: 'glb', key: 'car_concept', url: './assets/models/CarConcept.glb', targetLength: 4.75, label: 'Veículo 3D Futurista: Valkyrie / NPD' },
+      // 4. Sculpted Real 3D Vehicles (9 Lean High-Detail GLB Models!)
+      { type: 'glb', key: 'car_sport', url: './assets/models/ferrari.glb', targetLength: 4.55, isVehicle: true, label: 'Veículo 3D: Kuroda GT-99' },
+      { type: 'glb', key: 'car_cyber', url: './assets/models/vehicles/cyberpunk_sports_car.glb', targetLength: 4.65, isVehicle: true, label: 'Veículo 3D: Shibuya Cyber-GT' },
+      { type: 'glb', key: 'moto_cyber', url: './assets/models/vehicles/cyberpunk_motorcycle.glb', targetLength: 2.35, isVehicle: true, label: 'Moto 3D: Akira Cyber-Bike' },
+      { type: 'glb', key: 'car_drift', url: './assets/models/vehicles/drift_sedan.glb', targetLength: 4.60, isVehicle: true, label: 'Veículo 3D: Kuroda Drift-R' },
+      { type: 'glb', key: 'car_police', url: './assets/models/vehicles/police_car.glb', targetLength: 4.80, isVehicle: true, label: 'Viatura 3D: NPD Interceptor' },
+      { type: 'glb', key: 'car_taxi', url: './assets/models/vehicles/tokyo_taxi.glb', targetLength: 4.65, isVehicle: true, label: 'Veículo 3D: Neo-Cab Shibuya' },
+      { type: 'glb', key: 'car_flying', url: './assets/models/vehicles/flying_car.glb', targetLength: 4.90, isVehicle: true, label: 'Veículo Aéreo: Aero-Spinner 2099' },
+      { type: 'glb', key: 'car_bus', url: './assets/models/vehicles/city_bus.glb', targetLength: 9.80, isVehicle: true, label: 'Veículo 3D: Ônibus Urbano' },
+      { type: 'glb', key: 'car_van', url: './assets/models/vehicles/delivery_van.glb', targetLength: 5.20, isVehicle: true, label: 'Veículo 3D: Van de Entregas' },
       { type: 'glb', key: 'train', url: './assets/models/Train_01_Art.glb', targetLength: 26, label: 'Trem Elevado Futurista 3D' },
-      { type: 'glb', key: 'airship', url: './assets/models/Aero_Airship_01.glb', targetLength: 32, label: 'Dirigível Holográfico 3D' },
+      { type: 'glb', key: 'airship', url: './assets/models/Aero_Airship_01.glb', targetLength: 34, label: 'Dirigível Holográfico 3D' },
 
-      // 5. Real 3D Japanese & Urban Architecture
-      { type: 'glb', key: 'littlest_tokyo', url: './assets/models/LittlestTokyo.glb', targetHeight: 22, label: 'Arquitetura Japonesa: Marco Shibuya Nexus' },
-      { type: 'glb', key: 'virtual_city', url: './assets/models/VirtualCity.glb', targetHeight: 36, label: 'Quarteirões Urbanos 3D Reais' },
+      // 5. Real CC0 Japanese & Cyberpunk Architecture (15 distinct PBR buildings!)
+      { type: 'glb', key: 'littlest_tokyo', url: './assets/models/LittlestTokyo.glb', targetHeight: 22, isBuilding: true, label: 'Marco Histórico: Galeria Littlest Tokyo' },
+      { type: 'glb', key: 'bldg_cyber_tower', url: './assets/models/city/cyberpunk_building.glb', targetHeight: 54, isBuilding: true, label: 'Arquitetura 3D: Torre Cyberpunk' },
+      { type: 'glb', key: 'bldg_cyber_block', url: './assets/models/city/cyberpunk_block.glb', targetHeight: 28, isBuilding: true, label: 'Arquitetura 3D: Quarteirão Cyberpunk' },
+      { type: 'glb', key: 'bldg_jp_city', url: './assets/models/city/japanese_building.glb', targetHeight: 34, isBuilding: true, label: 'Arquitetura 3D: Edifício Japonês' },
+      { type: 'glb', key: 'bldg_jp_apt', url: './assets/models/city/japanese_apartment.glb', targetHeight: 26, isBuilding: true, label: 'Arquitetura 3D: Apartamentos de Shibuya' },
+      { type: 'glb', key: 'bldg_ramen', url: './assets/models/city/japanese_ramen_shop.glb', targetHeight: 16, isBuilding: true, label: 'Estabelecimento 3D: Kurosaki Ramen' },
+      { type: 'glb', key: 'bldg_konbini', url: './assets/models/city/japanese_konbini.glb', targetHeight: 15, isBuilding: true, label: 'Estabelecimento 3D: Konbini Japonês' },
+      { type: 'glb', key: 'bldg_hk_tower', url: './assets/models/city/hk_tower.glb', targetHeight: 62, isBuilding: true, label: 'Arranha-Céu 3D: Torre Residencial Neon' },
+      { type: 'glb', key: 'bldg_futuristic', url: './assets/models/city/futuristic_skyscraper.glb', targetHeight: 74, isBuilding: true, label: 'Arranha-Céu 3D: Torre ECHO Futurista' },
+      { type: 'glb', key: 'bldg_glass', url: './assets/models/city/glass_skyscraper.glb', targetHeight: 82, isBuilding: true, label: 'Arranha-Céu 3D: Torre de Vidro Skyline' },
+      { type: 'glb', key: 'bldg_office', url: './assets/models/city/office_skyscraper.glb', targetHeight: 64, isBuilding: true, label: 'Arranha-Céu 3D: Centro Corporativo' },
+      { type: 'glb', key: 'bldg_garage', url: './assets/models/city/auto_garage.glb', targetHeight: 12, isBuilding: true, label: 'Estabelecimento 3D: Oficina Cyber-Garage' },
+      { type: 'glb', key: 'bldg_hospital', url: './assets/models/city/hospital_building.glb', targetHeight: 28, isBuilding: true, label: 'Estabelecimento 3D: Hospital Neo-Tokyo' },
+      { type: 'glb', key: 'bldg_tv_tower', url: './assets/models/city/tokyo_tv_tower.glb', targetHeight: 138, isBuilding: true, label: 'Marco Skyline: Neo Tokyo TV Tower' },
+      { type: 'glb', key: 'torii_gate', url: './assets/models/city/torii_gate.glb', targetHeight: 7.5, label: 'Marco Japonês: Portal Torii' },
 
-      // 6. Photoscanned CC0 Urban Furniture, Props, Weapons & Vegetation
-      { type: 'glb', key: 'street_lamp_1', url: './assets/models/ph/street_lamp_01/street_lamp_01.gltf', targetHeight: 5.8, label: 'Postes Urbanos Photoscanned' },
-      { type: 'glb', key: 'street_lamp_2', url: './assets/models/ph/street_lamp_02/street_lamp_02.gltf', targetHeight: 5.5, label: 'Postes de Avenida' },
-      { type: 'glb', key: 'elec_pole', url: './assets/models/ph/modular_electricity_poles/modular_electricity_poles.gltf', targetHeight: 7.4, label: 'Postes Elétricos Japoneses' },
-      { type: 'glb', key: 'vending', url: './assets/models/CommercialRefrigerator.glb', targetHeight: 2.15, label: 'Máquinas de Venda Iluminadas PBR' },
+      // 6. Lean High-Detail Drones & Photoscanned CC0 Street Furniture (<25K tris each!)
+      { type: 'glb', key: 'quad_drone', url: './assets/models/props/quadcopter_drone.glb', targetWidth: 1.35, label: 'Drones Quadricópteros de Patrulha' },
       { type: 'glb', key: 'utility_box', url: './assets/models/ph/utility_box_01/utility_box_01.gltf', targetHeight: 1.55, label: 'Caixas Elétricas Urbanas' },
       { type: 'glb', key: 'manhole', url: './assets/models/ph/water_manhole_cover/water_manhole_cover.gltf', targetWidth: 0.95, label: 'Bueiros de Ferro Fundido' },
       { type: 'glb', key: 'bench', url: './assets/models/ph/modular_street_seating/modular_street_seating.gltf', targetHeight: 0.92, label: 'Bancos de Praça Modernos' },
       { type: 'glb', key: 'trash_can', url: './assets/models/ph/metal_trash_can/metal_trash_can.gltf', targetHeight: 0.95, label: 'Lixeiras Metálicas' },
-      { type: 'glb', key: 'trashbag', url: './assets/models/ph/trashbag/trashbag.gltf', targetHeight: 0.65, label: 'Detalhes de Becos Urbanos' },
-      { type: 'glb', key: 'hydrant', url: './assets/models/ph/fire_hydrant/fire_hydrant.gltf', targetHeight: 0.88, label: 'Hidrantes Urbanos' },
-      { type: 'glb', key: 'barrier', url: './assets/models/ph/concrete_road_barrier/concrete_road_barrier.gltf', targetHeight: 0.95, label: 'Barreiras Rodoviárias' },
-      { type: 'glb', key: 'sec_cam', url: './assets/models/ph/security_camera_01/security_camera_01.gltf', targetHeight: 0.42, label: 'Câmeras de Vigilância' },
-      { type: 'glb', key: 'pipes', url: './assets/models/ph/modular_industrial_pipes_01/modular_industrial_pipes_01.gltf', targetHeight: 4.5, label: 'Tubulações Industriais' },
-      { type: 'glb', key: 'tree', url: './assets/models/ph/shrub_01/shrub_01.gltf', targetHeight: 2.2, label: 'Vegetação Urbana Photoscanned' },
       { type: 'glb', key: 'planter', url: './assets/models/ph/planter_box_01/planter_box_01.gltf', targetHeight: 0.72, label: 'Floreiras de Concreto' },
-      { type: 'glb', key: 'plant', url: './assets/models/ph/potted_plant_01/potted_plant_01.gltf', targetHeight: 1.45, label: 'Plantas de Calçada PBR' },
       { type: 'glb', key: 'pistol', url: './assets/models/ph/service_pistol/service_pistol.gltf', targetLength: 0.28, label: 'Arma 3D PBR: Pistola' },
       { type: 'glb', key: 'katana', url: './assets/models/ph/katana_stand_01/katana_stand_01.gltf', targetLength: 1.05, label: 'Arma 3D PBR: Katana' },
-      { type: 'glb', key: 'crate', url: './assets/models/ph/plastic_crate_01/plastic_crate_01.gltf', targetHeight: 0.42, label: 'Caixas Comerciais' },
       { type: 'glb', key: 'fluor_light', url: './assets/models/ph/mounted_fluorescent_lights/mounted_fluorescent_lights.gltf', targetLength: 1.6, label: 'Luminárias de Fachada' },
-      { type: 'glb', key: 'helmet_drone', url: './assets/models/DamagedHelmet.glb', targetHeight: 0.9, label: 'Drones & Capacetes Cyber PBR' },
-      { type: 'glb', key: 'lantern', url: './assets/models/Lantern.glb', targetHeight: 3.4, label: 'Lanternas Urbanas PBR' },
     ];
 
     let done = 0;
     const total = tasks.length;
-
-    // Load sequentially in small parallel batches of 4 so browser stays smooth and progress bar updates cleanly
-    const batchSize = 4;
+    const batchSize = 6;
     for (let i = 0; i < tasks.length; i += batchSize) {
       const batch = tasks.slice(i, i + batchSize);
       await Promise.all(
         batch.map(async (t) => {
           try {
-            if (t.type === 'hdri') {
-              await this._loadHDRI(t.key, t.url);
-            } else if (t.type === 'pbr') {
-              await this._loadPBRSet(t.key, t.base, t.repeat);
-            } else if (t.type === 'glb') {
-              await this._loadGLTF(t);
-            }
+            if (t.type === 'hdri') await this._loadHDRI(t.key, t.url);
+            else if (t.type === 'pbr') await this._loadPBRSet(t.key, t.base, t.repeat);
+            else if (t.type === 'glb') await this._loadGLTF(t);
           } catch (err) {
             console.warn(`[AssetManager] Warning loading ${t.key}:`, err);
           } finally {
@@ -107,6 +108,7 @@ export class AssetManager {
     }
 
     this._createHighResJapaneseBillboards();
+    this._createVerticalJapaneseSigns();
     this.petalTexture = this._createSakuraPetalTexture();
   }
 
@@ -158,22 +160,8 @@ export class AssetManager {
         task.url,
         (gltf) => {
           const root = gltf.scene;
-
-          // Keep ONLY the real 3D multi-story skyscraper buildings from VirtualCity.glb
-          // (stripping the giant skybox dome & wide empty ground plane that shrank building scale!)
-          if (task.key === 'virtual_city') {
-            const toRemove = [];
-            root.traverse((o) => {
-              if (o.isMesh && !/^build|^b02/i.test(o.name || '')) {
-                toRemove.push(o);
-              }
-            });
-            toRemove.forEach((o) => o.parent && o.parent.remove(o));
-          }
-
           root.updateMatrixWorld(true);
 
-          // Compute raw bounding box to normalize scale & ground alignment cleanly
           const box = new THREE.Box3().setFromObject(root);
           const rawSize = new THREE.Vector3();
           box.getSize(rawSize);
@@ -188,7 +176,6 @@ export class AssetManager {
             scale = task.targetWidth / rawSize.x;
           }
 
-          // Wrap inside normalized pivot container so min.y === 0 and X/Z centered!
           const wrapper = new THREE.Group();
           wrapper.name = `asset_${task.key}`;
           root.scale.multiplyScalar(scale);
@@ -204,28 +191,42 @@ export class AssetManager {
           root.position.z -= center.z;
           root.position.y -= scaledBox.min.y;
 
-          // Configure PBR shadow & environment map reflection fidelity across every sub-mesh
-          // IMPORTANT: Convert KHR_materials_transmission (extra full-scene render pass!)
-          // and clamp excessive KHR_materials_emissive_strength (which caused white glare on CarConcept!)
-          const castsShadow = ['ren', 'yuki', 'android', 'car_sport', 'car_concept', 'tree', 'street_lamp_1', 'street_lamp_2'].includes(task.key);
+          // Only hero characters cast real-time PCF shadows (vehicles use crisp contact shadows!)
+          const castsShadow = Boolean(task.isCharacter);
+
           root.traverse((obj) => {
+            if (obj.isSkinnedMesh || task.isCharacter) {
+              obj.frustumCulled = false;
+            }
             if (obj.isMesh) {
               obj.castShadow = castsShadow;
-              obj.receiveShadow = true;
+              obj.receiveShadow = !task.isCharacter;
               const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
               for (const m of mats) {
                 if (!m) continue;
-                if ('envMapIntensity' in m) m.envMapIntensity = 1.25;
-                if ('emissiveIntensity' in m && m.emissiveIntensity > 1.25) {
-                  m.emissiveIntensity = 1.15;
+                if ('envMapIntensity' in m) {
+                  m.envMapIntensity = task.isVehicle ? 1.25 : task.isBuilding ? 0.72 : 0.9;
+                }
+                // Moody cinematic Tokyo midnight color grading on daytime-albedo building models!
+                if (task.isBuilding && task.key !== 'littlest_tokyo' && m.map) {
+                  if (m.color) m.color.set('#6d7b9c');
+                  if (!m.emissiveMap) {
+                    m.emissiveMap = m.map;
+                    m.emissive = new THREE.Color('#1d2a48');
+                    m.emissiveIntensity = 0.36;
+                  }
+                  if ('roughness' in m) m.roughness = Math.min(0.82, Math.max(0.35, m.roughness ?? 0.65));
+                }
+                if ('emissiveIntensity' in m && m.emissiveIntensity > 1.2) {
+                  m.emissiveIntensity = 1.1;
                 }
                 if ('transmission' in m && m.transmission > 0) {
                   m.transmission = 0;
                   m.transparent = true;
-                  m.opacity = 0.36;
-                  m.roughness = 0.08;
+                  m.opacity = 0.34;
+                  m.roughness = 0.1;
                   m.metalness = 0.15;
-                  m.envMapIntensity = 1.85;
+                  m.envMapIntensity = 1.3;
                   m.needsUpdate = true;
                 }
               }
@@ -233,6 +234,8 @@ export class AssetManager {
           });
 
           wrapper.add(root);
+          wrapper.updateMatrixWorld(true);
+
           this.models.set(task.key, {
             scene: wrapper,
             rawScene: root,
@@ -258,7 +261,57 @@ export class AssetManager {
     const entry = this.models.get(key);
     if (!entry) return null;
     const cloned = SkeletonUtils.clone(entry.scene);
+    cloned.traverse((obj) => {
+      if (obj.isSkinnedMesh || obj.isMesh) {
+        obj.frustumCulled = false;
+      }
+    });
     return { root: cloned, size: entry.size.clone(), animations: entry.animations };
+  }
+
+  // Convert ANY loaded static GLB (1 or multiple sub-meshes) into ultra-fast GPU InstancedMeshes!
+  buildInstancedBatch(key, transforms, options = {}) {
+    const entry = this.models.get(key);
+    if (!entry || transforms.length === 0) return null;
+
+    entry.scene.updateMatrixWorld(true);
+    const group = new THREE.Group();
+    const dummy = new THREE.Object3D();
+    const meshMatrix = new THREE.Matrix4();
+    const finalMatrix = new THREE.Matrix4();
+
+    entry.scene.traverse((obj) => {
+      if (!obj.isMesh || !obj.geometry || !obj.material) return;
+      const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+      const inst = new THREE.InstancedMesh(obj.geometry, mat, transforms.length);
+      inst.castShadow = Boolean(options.castShadow);
+      inst.receiveShadow = options.receiveShadow !== false;
+      inst.frustumCulled = true;
+
+      meshMatrix.copy(obj.matrixWorld);
+      for (let i = 0; i < transforms.length; i++) {
+        const t = transforms[i];
+        dummy.position.set(t.x || 0, t.y || 0, t.z || 0);
+        dummy.rotation.set(t.rx || 0, t.ry || 0, t.rz || 0);
+        const sx = t.sx ?? t.s ?? 1;
+        const sy = t.sy ?? t.s ?? 1;
+        const sz = t.sz ?? t.s ?? 1;
+        dummy.scale.set(sx, sy, sz);
+        dummy.updateMatrix();
+        finalMatrix.multiplyMatrices(dummy.matrix, meshMatrix);
+        inst.setMatrixAt(i, finalMatrix);
+      }
+      inst.instanceMatrix.needsUpdate = true;
+      inst.computeBoundingSphere();
+      group.add(inst);
+    });
+
+    return group;
+  }
+
+  getModelSize(key) {
+    const entry = this.models.get(key);
+    return entry ? entry.size.clone() : new THREE.Vector3(1, 1, 1);
   }
 
   getAnimationClips(key) {
@@ -288,22 +341,19 @@ export class AssetManager {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1024, 512);
 
-      // Subtle holographic grid & scanlines
       ctx.fillStyle = 'rgba(0,0,0,0.28)';
       for (let y = 0; y < 512; y += 8) ctx.fillRect(0, y, 1024, 2);
 
-      // Glowing accent side bar
       ctx.fillStyle = d.acc;
       ctx.fillRect(0, 0, 26, 512);
       ctx.strokeStyle = d.acc;
       ctx.lineWidth = 8;
       ctx.strokeRect(18, 18, 988, 476);
 
-      // Geometric cyberpunk emblem
       ctx.save();
       ctx.strokeStyle = d.fg;
       ctx.lineWidth = 5;
-      ctx.globalAlpha = 0.7;
+      ctx.globalAlpha = 0.72;
       ctx.beginPath();
       ctx.arc(865, 256, 108, 0, Math.PI * 2);
       ctx.stroke();
@@ -312,15 +362,14 @@ export class AssetManager {
       ctx.stroke();
       ctx.restore();
 
-      // Crisp 1024px Japanese typography
       ctx.shadowColor = d.acc;
-      ctx.shadowBlur = 28;
+      ctx.shadowBlur = 22;
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 112px "Segoe UI", sans-serif';
       ctx.fillText(d.jp, 64, 215);
 
       ctx.shadowColor = d.fg;
-      ctx.shadowBlur = 14;
+      ctx.shadowBlur = 12;
       ctx.fillStyle = d.fg;
       ctx.font = 'bold 42px monospace';
       ctx.fillText(d.sub, 68, 315);
@@ -342,7 +391,56 @@ export class AssetManager {
           map: tex,
           emissiveMap: tex,
           emissive: new THREE.Color('#ffffff'),
-          emissiveIntensity: 1.55,
+          emissiveIntensity: 1.15,
+          roughness: 0.3,
+          metalness: 0.15,
+        }),
+      };
+    });
+  }
+
+  _createVerticalJapaneseSigns() {
+    const items = [
+      { chars: ['渋', '谷', '電', '脳', '街'], bg: '#16071d', acc: '#ff2a85', fg: '#ffffff' },
+      { chars: ['秋', '葉', '武', '器', '店'], bg: '#051a24', acc: '#00e5ff', fg: '#ffffff' },
+      { chars: ['極', '上', '拉', '麺', '館'], bg: '#210c05', acc: '#ff7b00', fg: '#fef08a' },
+      { chars: ['新', '宿', '夜', '光', '楼'], bg: '#140826', acc: '#c026d3', fg: '#38bdf8' },
+      { chars: ['神', '経', '改', '造', '院'], bg: '#041f1c', acc: '#00f5d4', fg: '#ffffff' },
+      { chars: ['高', '速', '改', '造', '廠'], bg: '#0a142e', acc: '#3b82f6', fg: '#fde047' },
+    ];
+
+    this.verticalSigns = items.map((item) => {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = item.bg;
+      ctx.fillRect(0, 0, 256, 1024);
+
+      ctx.strokeStyle = item.acc;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, 236, 1004);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = item.acc;
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = item.fg;
+      ctx.font = '900 132px "Segoe UI", sans-serif';
+      item.chars.forEach((ch, idx) => {
+        ctx.fillText(ch, 128, 128 + idx * 192);
+      });
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return {
+        accent: item.acc,
+        material: new THREE.MeshStandardMaterial({
+          map: tex,
+          emissiveMap: tex,
+          emissive: new THREE.Color('#ffffff'),
+          emissiveIntensity: 1.2,
           roughness: 0.25,
           metalness: 0.15,
         }),

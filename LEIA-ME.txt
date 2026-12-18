@@ -1,37 +1,44 @@
-================================================================
-NEO TOKYO 2099 — SHIBUYA NEXUS (3D PBR EDITION)
-================================================================
+====================================================================
+  NEO TOKYO 2099 — SHIBUYA NEXUS (EDIÇÃO AAA PBR 3D OFFLINE)
+====================================================================
 
-COMO JOGAR OFFLINE NO GOOGLE CHROME:
+COMO JOGAR NO GOOGLE CHROME (SEM INSTALAR NADA EXTRA):
 
-1. Extraia TODA esta pasta .zip para um local do seu computador
-   (ex: Area de Trabalho ou Documentos).
+  WINDOWS:
+  1. Extraia todos os arquivos deste ZIP em uma pasta (ex: C:\NeoTokyo2099).
+  2. Dê dois cliques em:  JOGAR_NEO_TOKYO_2099.bat
+     (Ele inicia um servidor local em segundos e abre o Chrome automaticamente!)
 
-2. Windows:
-   - De dois cliques em: JOGAR_NEO_TOKYO_2099.bat
-   - O jogo abrira automaticamente no navegador em http://127.0.0.1:8099
+  LINUX / MAC:
+  1. Extraia o ZIP em uma pasta.
+  2. Execute:  ./JOGAR_NEO_TOKYO_2099.sh
+     (ou abra o terminal na pasta e rode: node server.mjs)
 
-3. Linux / macOS:
-   - Execute: ./JOGAR_NEO_TOKYO_2099.sh
-   - Ou pelo terminal: node server.mjs (ou python3 -m http.server 8099)
-   - Abra no Google Chrome: http://127.0.0.1:8099
+  * Por que usar o script em vez de abrir index.html direto?
+    O Chrome bloqueia carregamento de arquivos 3D .glb/.hdr via file:// por segurança CORS.
+    O arquivo server.mjs incluído resolve isso 100% offline, sem internet!
+    (Também funciona no Live Server do VS Code: http://127.0.0.1:5500/index.html)
 
-Nota: O servidor local leve serve os arquivos 3D locais (.glb, .gltf, .hdr e .wasm)
-totalmente OFFLINE, sem internet, contornando o bloqueio de CORS do protocolo file://
-do Google Chrome.
-
-CONTROLES PRINCIPAIS:
-- WASD: Mover / Dirigir
-- Mouse (clique na tela): Camera 360 graus
-- Shift: Correr / Turbo no carro
-- Espaco: Pular / Salto Duplo / Freio de Mao (Drift)
-- Ctrl: Agachar | Alt: Rolar/Esquiva | Q: Cobertura
-- F: Entrar / Sair de veiculos
-- E: Interagir (NPCs, Lojas, Oficina, Apartamento)
-- Clique Esquerdo: Atirar / Atacar | Clique Direito: Mirar | R: Recarregar
-- Tab: Roda de Armas | I: Inventario, Habilidades e Implantes
-- V: Habilidade Cibernetica (Sandevistan / Camuflagem / Visao Noturna)
-- M: Mapa Completo GPS | P: Celular (12 Apps) | C: Camera | Esc: Pausar
-
-Licencas dos assets 3D reais incluidos: veja ASSETS_LICENSES.md
-================================================================
+--------------------------------------------------------------------
+CONTROLES PRINCIPAIS
+--------------------------------------------------------------------
+  W / A / S / D  — Mover / Dirigir
+  Mouse          — Girar câmera 360° (clique na tela para travar; ESC libera)
+  Shift          — Correr / Turbo no veículo
+  Espaço         — Pular (Salto Duplo) / Freio de mão / Subir no Aero-Spinner Voador
+  Ctrl           — Agachar / Descer no Aero-Spinner Voador
+  Alt            — Rolamento / Esquiva
+  F              — Entrar ou sair de carros, motos e carros voadores
+  E              — Interagir com NPCs, lojas, oficinas e interiores
+  Clique Esq.    — Atacar / Atirar
+  Clique Dir.    — Mirar
+  Tab            — Roda de Armas
+  R              — Recarregar
+  Q              — Cobertura
+  V              — Habilidade Cibernética (Sandevistan / Camuflagem / Overdrive)
+  M              — Mapa Completo com GPS Interativo
+  P              — Celular NEO-OS (Garagem, Loja de Veículos, Imóveis, Contratos, Missões)
+  I              — Inventário, Habilidades e Implantes
+  C              — Alternar modo de câmera (Terceira Pessoa, Próxima, Cinema, 1ª Pessoa)
+  H / L          — Buzina / Faróis
+  Esc            — Menu de Pausa / Salvar / Exportar JSON

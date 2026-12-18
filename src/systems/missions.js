@@ -7,7 +7,7 @@ export const CAMPAIGN_MISSIONS = [
     id: 1, code: '01', title: 'O Despertar em Shibuya',
     subtitle: 'Atravesse o cruzamento de Shibuya Nexus e encontre Yuki Tanaka em frente à Galeria Littlest Tokyo.',
     rewardMoney: 1400, rewardXp: 130, type: 'reach',
-    target: { x: 13.5, z: -13.5 }, radius: 4.8,
+    target: { x: 12.2, z: -12.2 }, radius: 4.8,
     introDialog: { speaker: 'Yuki Tanaka (Rádio)', text: 'Ren! Acorda! Seu implante ECHO acabou de emitir um pulso no cruzamento de Shibuya. Me encontra agora em frente à Galeria Littlest Tokyo!' },
     completeDialog: { speaker: 'Yuki Tanaka', text: 'Ainda bem que você veio! A Corporação ECHO colocou olheiros no distrito. Pegue o Kuroda GT-99 na avenida e siga para a Oficina Cyber-Garage!' },
   },

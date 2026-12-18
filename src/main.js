@@ -35,31 +35,30 @@ class NeoTokyoAAA {
       sfxVol: 0.6,
     };
 
-    // 1. Cinematic WebGL 2.0 Renderer with ACES Filmic Tone Mapping & Soft Shadows
+    // 1. Cinematic WebGL 2.0 Renderer with ACES Filmic Tone Mapping & Soft Shadows (60 FPS optimized!)
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
       antialias: true,
       powerPreference: 'high-performance',
-      preserveDrawingBuffer: true,
     });
     this.renderer.setSize(window.innerWidth, window.innerHeight);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.86;
+    this.renderer.toneMappingExposure = 1.02;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.15, 420);
+    this.camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.15, 520);
 
-    // Controlled Cinematic Bloom (high threshold = zero whiteout glare, only crisp neon accents bloom!)
+    // Controlled Cinematic Bloom (only glowing neon signs & taillights bloom — ZERO road glare!)
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
       0.22,
-      0.45,
-      1.12
+      0.38,
+      0.98
     );
     this.composer.addPass(this.bloomPass);
     this.composer.addPass(new OutputPass());
@@ -197,6 +196,7 @@ class NeoTokyoAAA {
 
   exitCustomizationCamera(returnToMenu) {
     this.inCustomization = false;
+    this.city.playerRimLight.intensity = 0.65;
     if (returnToMenu) this.ui.setMainMenuVisible(true);
     else this.requestPointerLockSafe();
   }
@@ -210,7 +210,8 @@ class NeoTokyoAAA {
   }
 
   captureScreenshot() {
-    this.renderer.render(this.scene, this.camera);
+    if (this.useBloom) this.composer.render();
+    else this.renderer.render(this.scene, this.camera);
     const a = document.createElement('a');
     a.href = this.canvas.toDataURL('image/png');
     a.download = `NEO_TOKYO_2099_SHIBUYA_${Date.now()}.png`;
@@ -410,10 +411,10 @@ class NeoTokyoAAA {
       this.city.playerRimLight.position.set(p.x - 0.5, p.y + 2.1, p.z + 2.2);
       this.city.playerRimLight.intensity = 5.5;
     } else if (this.inMainMenu) {
-      // Dramatic low-angle cinematic sweep over Shibuya Scramble, Littlest Tokyo, sculpted cars & wet neon reflections!
-      const ang = this.elapsed * 0.12 - 0.85;
-      this.camera.position.set(Math.cos(ang) * 34, 9.5 + Math.sin(this.elapsed * 0.35) * 2.2, Math.sin(ang) * 34);
-      this.camera.lookAt(12, 6.5, -12);
+      // Sweeping low-altitude cinematic view centered cleanly over open Shibuya Scramble looking toward neon towers, sakura & Tokyo TV Tower!
+      const sway = Math.sin(this.elapsed * 0.22);
+      this.camera.position.set(sway * 7.5, 9.5 + Math.cos(this.elapsed * 0.3) * 1.8, 22.0 + Math.cos(this.elapsed * 0.18) * 5.0);
+      this.camera.lookAt(sway * -4.0, 11.5, -48);
       this.city.update(rawDt, this.camera.position, this.sound, this.elapsed);
       this.trafficNpcs.update(rawDt, this.player, this.city);
     } else if (!this.ui.activeModal) {

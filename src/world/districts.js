@@ -4,8 +4,8 @@ export const BLOCK_SIZE = 64; // Distance between avenue centerlines (meters)
 export const ROAD_WIDTH = 18; // 4-lane realistic Japanese avenue width
 export const HALF_ROAD = ROAD_WIDTH * 0.5;
 export const SIDEWALK_WIDTH = 4.5;
-export const WORLD_MIN = -165;
-export const WORLD_MAX = 165;
+export const WORLD_MIN = -146;
+export const WORLD_MAX = 146;
 export const WATER_Z_START = 9999; // Focus Phase 1-3 strictly on AAA Shibuya Nexus core
 
 export const DISTRICTS = {
@@ -67,10 +67,10 @@ export const POIS = [
     type: 'apartment',
     icon: '🏠',
     color: '#00e5ff',
-    x: -22,
-    z: 22,
-    doorX: -12.5,
-    doorZ: 15,
+    x: -23,
+    z: 23,
+    doorX: -12.8,
+    doorZ: 15.0,
     district: 'shibuya',
     hasInterior: true,
     desc: 'Seu refúgio no coração de Shibuya Nexus. Descanse, salve ou personalize o visual.',
@@ -81,10 +81,10 @@ export const POIS = [
     type: 'landmark',
     icon: '🏮',
     color: '#ff2a85',
-    x: 32,
-    z: -32,
-    doorX: 13.5,
-    doorZ: -13.5,
+    x: 27,
+    z: -27,
+    doorX: 12.2,
+    doorZ: -12.2,
     district: 'shibuya',
     hasInterior: false,
     desc: 'Marco histórico-futurista de Shibuya Nexus — ponto de encontro com Yuki Tanaka.',

@@ -101,7 +101,7 @@ export class PoliceSystem {
 
     const maxAir = this.wantedLevel >= 5 ? 2 : this.wantedLevel >= 3 ? 1 : 0;
     if (this.units.filter((u) => u.isAerial && u.alive).length < maxAir) {
-      const dr = this.assets.cloneModel('helmet_drone');
+      const dr = this.assets.cloneModel('quad_drone');
       const g = new THREE.Group();
       if (dr) g.add(dr.root);
       const alt = 12;
