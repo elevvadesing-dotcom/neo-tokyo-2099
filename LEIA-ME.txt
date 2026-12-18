@@ -1,0 +1,37 @@
+================================================================
+NEO TOKYO 2099 — SHIBUYA NEXUS (3D PBR EDITION)
+================================================================
+
+COMO JOGAR OFFLINE NO GOOGLE CHROME:
+
+1. Extraia TODA esta pasta .zip para um local do seu computador
+   (ex: Area de Trabalho ou Documentos).
+
+2. Windows:
+   - De dois cliques em: JOGAR_NEO_TOKYO_2099.bat
+   - O jogo abrira automaticamente no navegador em http://127.0.0.1:8099
+
+3. Linux / macOS:
+   - Execute: ./JOGAR_NEO_TOKYO_2099.sh
+   - Ou pelo terminal: node server.mjs (ou python3 -m http.server 8099)
+   - Abra no Google Chrome: http://127.0.0.1:8099
+
+Nota: O servidor local leve serve os arquivos 3D locais (.glb, .gltf, .hdr e .wasm)
+totalmente OFFLINE, sem internet, contornando o bloqueio de CORS do protocolo file://
+do Google Chrome.
+
+CONTROLES PRINCIPAIS:
+- WASD: Mover / Dirigir
+- Mouse (clique na tela): Camera 360 graus
+- Shift: Correr / Turbo no carro
+- Espaco: Pular / Salto Duplo / Freio de Mao (Drift)
+- Ctrl: Agachar | Alt: Rolar/Esquiva | Q: Cobertura
+- F: Entrar / Sair de veiculos
+- E: Interagir (NPCs, Lojas, Oficina, Apartamento)
+- Clique Esquerdo: Atirar / Atacar | Clique Direito: Mirar | R: Recarregar
+- Tab: Roda de Armas | I: Inventario, Habilidades e Implantes
+- V: Habilidade Cibernetica (Sandevistan / Camuflagem / Visao Noturna)
+- M: Mapa Completo GPS | P: Celular (12 Apps) | C: Camera | Esc: Pausar
+
+Licencas dos assets 3D reais incluidos: veja ASSETS_LICENSES.md
+================================================================

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEO TOKYO 2099 — Shibuya Nexus 3D PBR</title>
+  <link rel="icon" href="data:," />
+  <meta name="description" content="Jogo 3D de mundo aberto cyberpunk em terceira pessoa com assets 3D reais PBR, HDRI IBL e personagens rigados Mixamo." />
+  <link rel="stylesheet" href="./dist/styles.css" />
+  <style>
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(circle at 50% 45%, #111830 0%, #050812 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    }
+    .load-title {
+      font-size: 46px; font-weight: 900; letter-spacing: 0.14em; color: #fff;
+      text-shadow: 0 0 28px rgba(0, 229, 255, 0.8), 0 0 48px rgba(255, 42, 133, 0.5);
+    }
+    .load-sub { font-size: 12px; letter-spacing: 0.25em; color: #00e5ff; font-weight: 700; }
+    .load-bar {
+      width: min(480px, 82vw); height: 8px; border-radius: 4px;
+      background: rgba(255,255,255,0.1); overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+    #loading-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #ff2a85, #00e5ff);
+      transition: width 0.2s ease;
+    }
+    #loading-status { font-size: 12px; font-family: monospace; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="load-sub">SHIBUYA NEXUS // ASSETS 3D PBR REAIS</div>
+    <div class="load-title">NEO TOKYO 2099</div>
+    <div class="load-bar"><div id="loading-bar-fill"></div></div>
+    <div id="loading-status">Inicializando WebGL 2.0 &amp; Draco Decoder...</div>
+  </div>
+  <canvas id="game-canvas"></canvas>
+  <div id="ui-root"></div>
+  <script src="./dist/game.js"></script>
+</body>
+</html>
